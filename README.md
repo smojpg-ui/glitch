@@ -1,6 +1,7 @@
 # GLITCH · Session .00
 
 *A manga / light-novel universe by Sherry Moore.*
+*Co-authored with Claude.*
 
 > It is the present day. The world looks exactly as expected. Governments run. Markets move. People stare at their phones. A war is being fought inside all of it — and most of the human population has no idea.
 
