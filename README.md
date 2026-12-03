@@ -20,3 +20,8 @@ Open `index.html` in any browser. Everything is in that one file, with nothing t
 ---
 
 *GLITCH is the crack. ASCEND is the hum.*
+
+---
+
+© 2026 Sherry Moore. All rights reserved.
+The story, characters, lore, writing, art and audio in this repository are not licensed for reuse, adaptation or redistribution. See [LICENSE](LICENSE).
