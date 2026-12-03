@@ -19,4 +19,3 @@ Open `index.html` in any browser. Everything is in that one file, with nothing t
 ---
 
 *GLITCH is the crack. ASCEND is the hum.*
-Aether Systems Research LLC
