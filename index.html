@@ -1450,6 +1450,12 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     if (e.target.id === 'redoor') return;
     if (running) hurry = true;
   });
+  /* the same hurry from anywhere outside the window, as long as it is not a button */
+  document.addEventListener('click', function(e){
+    if (body.getAttribute('data-room') !== 'world' || !running || page.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('button,a,input,select,textarea,audio,label,[role="button"]')) return;
+    hurry = true;
+  });
 
   /* play the page again from the top, with whatever timing is set now */
   function replay(){
