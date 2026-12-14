@@ -1200,7 +1200,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     document.getElementById('dressBtn').hidden = (name === 'dress');
     document.getElementById('sceneBtn').hidden = (name === 'scene');
     body.setAttribute('data-room', name);
-    document.getElementById('mixBtn').hidden = !(name === 'world' || name === 'file' || name === 'next');
+    document.getElementById('mixBtn').hidden = !(name === 'world' || name === 'file' || name === 'next' || name === 'a1');
     if (mixOff) mixOff();
     if (name === 'scene') { document.getElementById('toWorld').hidden = false; where.textContent = 'Scene desk'; }
     if (name === 'dress') where.textContent = 'Dressing room';
@@ -1966,7 +1966,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   }
   function furnish(){
     var old = document.querySelectorAll('.fx'); for (var i = old.length - 1; i >= 0; i--) old[i].parentNode.removeChild(old[i]);
-    var doss = document.getElementById('sheet'), next = document.getElementById('sheet2'), fx = pick.fx;
+    var doss = document.getElementById('sheet'), next = document.getElementById('sheet2'), a1 = document.getElementById('sheetA1'), fx = pick.fx;
     function add(sh, cls, html, first){ var e = document.createElement('div'); e.className = 'fx ' + cls; e.setAttribute('aria-hidden', 'true'); if (html) e.innerHTML = html; if (first) sh.insertBefore(e, sh.firstChild); else sh.appendChild(e); return e; }
     function esc(t){ return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     if (doss) {
@@ -1979,7 +1979,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
       if (fx.grain) add(doss, 'grain');
       if (fx.portionOn && fx.portion) { var ps = doss.querySelectorAll('.p > .t > p:first-child'); for (var pi = 0; pi < ps.length; pi++) { var pm = document.createElement('span'); pm.className = 'fx pm'; pm.setAttribute('aria-hidden', 'true'); pm.textContent = fx.portion + ' '; ps[pi].insertBefore(pm, ps[pi].firstChild); } }
     }
-    if (fx.codesOn && fx.code) { var both = [doss, next]; for (var bi = 0; bi < both.length; bi++) { if (!both[bi]) continue; var rs = both[bi].querySelectorAll('.memo .redact'); for (var ri = 0; ri < rs.length; ri++) { if (rs[ri].closest && rs[ri].closest('.fx')) continue; var cd = document.createElement('span'); cd.className = 'fx code'; cd.setAttribute('aria-hidden', 'true'); cd.textContent = fx.code; rs[ri].parentNode.insertBefore(cd, rs[ri].nextSibling); } } }
+    if (fx.codesOn && fx.code) { var both = [doss, next, a1]; for (var bi = 0; bi < both.length; bi++) { if (!both[bi]) continue; var rs = both[bi].querySelectorAll('.memo .redact'); for (var ri = 0; ri < rs.length; ri++) { if (rs[ri].closest && rs[ri].closest('.fx')) continue; var cd = document.createElement('span'); cd.className = 'fx code'; cd.setAttribute('aria-hidden', 'true'); cd.textContent = fx.code; rs[ri].parentNode.insertBefore(cd, rs[ri].nextSibling); } } }
     for (var s = 0; s < pick.st.length; s++) {
       var t = pick.st[s], where = [];
       if (t.where === 'dossier' || t.where === 'both') where.push(doss);
@@ -2400,7 +2400,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     var WORDKEY = 'glitch-words', ASBUILT = page.innerHTML;
     function words(){ var w; try { w = JSON.parse(localStorage.getItem(WORDKEY) || '{}') || {}; } catch (e) { w = {}; } if (!w.p) w.p = []; return w; }
     function keepWords(w){ try { localStorage.setItem(WORDKEY, JSON.stringify(w)); return true; } catch (e) { return false; } }
-    var SHEETS = ['sheet', 'sheet2'], SHEETNAME = {sheet: 'dossier', sheet2: 'next file'}, ents = [], cur = null;
+    var SHEETS = ['sheet', 'sheetA1', 'sheet2'], SHEETNAME = {sheet: 'dossier', sheet2: 'next file'}, ents = [], cur = null;
     function sheetText(node){
       var out = '';
       for (var i = 0; i < node.childNodes.length; i++) {
@@ -2445,7 +2445,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
         for (var i = 0; i < els.length; i++) {
           var el = els[i]; if (el.closest('.fx')) continue;
           var doors = {}, bs = el.querySelectorAll('button'); for (var b = 0; b < bs.length; b++) doors[bs[b].textContent.trim()] = bs[b];
-          var ent = {el: el, s: SHEETS[s], was: plain(el), doors: doors, lead: !!el.querySelector('.lead'), red: !!el.querySelector('.redact'), now: null};
+          var ent = {el: el, s: (SHEETS[s] === 'sheetA1' ? 'sheet2' : SHEETS[s]), was: plain(el), doors: doors, lead: !!el.querySelector('.lead'), red: !!el.querySelector('.redact'), now: null};
           el.setAttribute('data-wk', ents.length); ents.push(ent);
         }
       }
