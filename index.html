@@ -1047,11 +1047,14 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     </div>
   </section>
 
-  <!-- A-1: the recording, opened by either door before the page -->
-  <section id="room-a1" aria-label="Artifact file A-1" hidden>
+  <!-- THE NEXT FILE: the recording, section three, the field reports -->
+  <section id="room-next" aria-label="The next file" hidden>
     <div class="wrap" style="gap:18px">
-    <main class="sheet" id="sheetA1">
+    <p class="hint">The next file. It opens on a recording.</p>
+    <main class="sheet" id="sheet2">
       <div class="memo">
+
+        <div class="stamp"><span>Approved For Release 2026/11/14 : GLITCH-S00-0002</span></div>
 
         <!-- A-1 -->
         <section class="file" aria-label="Artifact file A-1, recovered audio">
@@ -1074,20 +1077,6 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
             <p><span class="lead">Subject's statement.</span> <em>"there is silence. but then"</em></p>
           </div>
         </section>
-
-      </div>
-    </main>
-    </div>
-  </section>
-
-  <!-- THE NEXT FILE: section three, the field reports -->
-  <section id="room-next" aria-label="The next file" hidden>
-    <div class="wrap" style="gap:18px">
-    <p class="hint">The next file.</p>
-    <main class="sheet" id="sheet2">
-      <div class="memo">
-
-        <div class="stamp"><span>Approved For Release 2026/11/14 : GLITCH-S00-0002</span></div>
 
         <!-- SEC-03 -->
         <p class="sech">SEC-03 · The Layer — Dual Frame (Mystical &amp; Operational)</p>
@@ -1176,7 +1165,6 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   var body = document.body;
   var rooms = {title: document.getElementById('room-title'), ask: document.getElementById('room-ask'), world: document.getElementById('room-world'), dress: document.getElementById('room-dress'), file: document.getElementById('room-file'), next: document.getElementById('room-next')};
   rooms.scene = document.getElementById('room-scene');
-  rooms.a1 = document.getElementById('room-a1');
   rooms.lore = document.getElementById('room-lore');
   var mixOff = null;
   var back = document.getElementById('back');
@@ -1200,22 +1188,21 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     document.getElementById('dressBtn').hidden = (name === 'dress');
     document.getElementById('sceneBtn').hidden = (name === 'scene');
     body.setAttribute('data-room', name);
-    document.getElementById('mixBtn').hidden = !(name === 'world' || name === 'file' || name === 'next' || name === 'a1');
+    document.getElementById('mixBtn').hidden = !(name === 'world' || name === 'file' || name === 'next');
     if (mixOff) mixOff();
     if (name === 'scene') { document.getElementById('toWorld').hidden = false; where.textContent = 'Scene desk'; }
     if (name === 'dress') where.textContent = 'Dressing room';
     if (name === 'world') { where.textContent = 'SEC-01 / The World'; startWorld(); }
     if (name === 'title') where.textContent = 'Session .00 / The Signal';
     if (name === 'next') where.textContent = 'Session .00 / the next file';
-    if (name === 'a1') where.textContent = 'Session .00 / artifact file A-1';
     if (name === 'lore') { where.textContent = 'Session .00 / the lore'; mountLore(); }
     var z = document.getElementById('zeroNext'), zs = document.getElementById('zeroSay');
     z.hidden = !ZNEXT[name];
-    if (ZNEXT[name]) { var lab = ZNEXT[name] === 'title' ? 'back to the start' : (ZNEXT[name] === 'lore' ? 'the lore' : (ZNEXT[name] === 'world' ? 'the page' : 'the next file')); zs.textContent = lab; z.setAttribute('aria-label', lab); }
+    if (ZNEXT[name]) { var lab = ZNEXT[name] === 'title' ? 'back to the start' : (ZNEXT[name] === 'lore' ? 'the lore' : 'the next file'); zs.textContent = lab; z.setAttribute('aria-label', lab); }
     window.scrollTo(0, 0);
   }
 
-  var ZNEXT = {a1: 'world', world: 'next', file: 'next', next: 'lore', lore: 'title'};
+  var ZNEXT = {world: 'next', file: 'next', next: 'lore', lore: 'title'};
   var loreUp = false;
   function mountLore(){
     if (loreUp) return; loreUp = true;
@@ -1250,7 +1237,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     armed = null; clearTimeout(timer); disarm();
     body.setAttribute('data-mode', mode);
     /* the question page is parked for another thing: the doors open straight onto the page */
-    show('a1');
+    if (mode === 'both') openFile(); else show('world');
   }
   function press(el){
     var which = el.getAttribute('data-door');
@@ -1280,7 +1267,6 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   document.getElementById('zeroNext').addEventListener('click', function(){
     var room = body.getAttribute('data-room'), to = ZNEXT[room];
     if (!to) return;
-    if (room === 'a1') { if ((body.getAttribute('data-mode') || 'number') === 'both') openFile(); else show('world'); return; }
     if (room === 'world') { var w = document.getElementById('world'); if (w) { w.classList.add('glitch'); setTimeout(function(){ w.classList.remove('glitch'); }, 460); } }
     setTimeout(function(){ show(to); if (to === 'title') entry[0].focus(); }, room === 'world' ? 300 : 0);
   });
@@ -1966,7 +1952,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   }
   function furnish(){
     var old = document.querySelectorAll('.fx'); for (var i = old.length - 1; i >= 0; i--) old[i].parentNode.removeChild(old[i]);
-    var doss = document.getElementById('sheet'), next = document.getElementById('sheet2'), a1 = document.getElementById('sheetA1'), fx = pick.fx;
+    var doss = document.getElementById('sheet'), next = document.getElementById('sheet2'), fx = pick.fx;
     function add(sh, cls, html, first){ var e = document.createElement('div'); e.className = 'fx ' + cls; e.setAttribute('aria-hidden', 'true'); if (html) e.innerHTML = html; if (first) sh.insertBefore(e, sh.firstChild); else sh.appendChild(e); return e; }
     function esc(t){ return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     if (doss) {
@@ -1979,7 +1965,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
       if (fx.grain) add(doss, 'grain');
       if (fx.portionOn && fx.portion) { var ps = doss.querySelectorAll('.p > .t > p:first-child'); for (var pi = 0; pi < ps.length; pi++) { var pm = document.createElement('span'); pm.className = 'fx pm'; pm.setAttribute('aria-hidden', 'true'); pm.textContent = fx.portion + ' '; ps[pi].insertBefore(pm, ps[pi].firstChild); } }
     }
-    if (fx.codesOn && fx.code) { var both = [doss, next, a1]; for (var bi = 0; bi < both.length; bi++) { if (!both[bi]) continue; var rs = both[bi].querySelectorAll('.memo .redact'); for (var ri = 0; ri < rs.length; ri++) { if (rs[ri].closest && rs[ri].closest('.fx')) continue; var cd = document.createElement('span'); cd.className = 'fx code'; cd.setAttribute('aria-hidden', 'true'); cd.textContent = fx.code; rs[ri].parentNode.insertBefore(cd, rs[ri].nextSibling); } } }
+    if (fx.codesOn && fx.code) { var both = [doss, next]; for (var bi = 0; bi < both.length; bi++) { if (!both[bi]) continue; var rs = both[bi].querySelectorAll('.memo .redact'); for (var ri = 0; ri < rs.length; ri++) { if (rs[ri].closest && rs[ri].closest('.fx')) continue; var cd = document.createElement('span'); cd.className = 'fx code'; cd.setAttribute('aria-hidden', 'true'); cd.textContent = fx.code; rs[ri].parentNode.insertBefore(cd, rs[ri].nextSibling); } } }
     for (var s = 0; s < pick.st.length; s++) {
       var t = pick.st[s], where = [];
       if (t.where === 'dossier' || t.where === 'both') where.push(doss);
@@ -2400,7 +2386,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     var WORDKEY = 'glitch-words', ASBUILT = page.innerHTML;
     function words(){ var w; try { w = JSON.parse(localStorage.getItem(WORDKEY) || '{}') || {}; } catch (e) { w = {}; } if (!w.p) w.p = []; return w; }
     function keepWords(w){ try { localStorage.setItem(WORDKEY, JSON.stringify(w)); return true; } catch (e) { return false; } }
-    var SHEETS = ['sheet', 'sheetA1', 'sheet2'], SHEETNAME = {sheet: 'dossier', sheet2: 'next file'}, ents = [], cur = null;
+    var SHEETS = ['sheet', 'sheet2'], SHEETNAME = {sheet: 'dossier', sheet2: 'next file'}, ents = [], cur = null;
     function sheetText(node){
       var out = '';
       for (var i = 0; i < node.childNodes.length; i++) {
@@ -2445,7 +2431,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
         for (var i = 0; i < els.length; i++) {
           var el = els[i]; if (el.closest('.fx')) continue;
           var doors = {}, bs = el.querySelectorAll('button'); for (var b = 0; b < bs.length; b++) doors[bs[b].textContent.trim()] = bs[b];
-          var ent = {el: el, s: (SHEETS[s] === 'sheetA1' ? 'sheet2' : SHEETS[s]), was: plain(el), doors: doors, lead: !!el.querySelector('.lead'), red: !!el.querySelector('.redact'), now: null};
+          var ent = {el: el, s: SHEETS[s], was: plain(el), doors: doors, lead: !!el.querySelector('.lead'), red: !!el.querySelector('.redact'), now: null};
           el.setAttribute('data-wk', ents.length); ents.push(ent);
         }
       }
