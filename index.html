@@ -1047,14 +1047,11 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     </div>
   </section>
 
-  <!-- THE NEXT FILE: the recording, section three, the field reports -->
-  <section id="room-next" aria-label="The next file" hidden>
+  <!-- A-1: the recording, opened by either door before the page -->
+  <section id="room-a1" aria-label="Artifact file A-1" hidden>
     <div class="wrap" style="gap:18px">
-    <p class="hint">The next file. It opens on a recording.</p>
-    <main class="sheet" id="sheet2">
+    <main class="sheet" id="sheetA1">
       <div class="memo">
-
-        <div class="stamp"><span>Approved For Release 2026/11/14 : GLITCH-S00-0002</span></div>
 
         <!-- A-1 -->
         <section class="file" aria-label="Artifact file A-1, recovered audio">
@@ -1077,6 +1074,20 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
             <p><span class="lead">Subject's statement.</span> <em>"there is silence. but then"</em></p>
           </div>
         </section>
+
+      </div>
+    </main>
+    </div>
+  </section>
+
+  <!-- THE NEXT FILE: section three, the field reports -->
+  <section id="room-next" aria-label="The next file" hidden>
+    <div class="wrap" style="gap:18px">
+    <p class="hint">The next file.</p>
+    <main class="sheet" id="sheet2">
+      <div class="memo">
+
+        <div class="stamp"><span>Approved For Release 2026/11/14 : GLITCH-S00-0002</span></div>
 
         <!-- SEC-03 -->
         <p class="sech">SEC-03 · The Layer — Dual Frame (Mystical &amp; Operational)</p>
@@ -1165,6 +1176,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   var body = document.body;
   var rooms = {title: document.getElementById('room-title'), ask: document.getElementById('room-ask'), world: document.getElementById('room-world'), dress: document.getElementById('room-dress'), file: document.getElementById('room-file'), next: document.getElementById('room-next')};
   rooms.scene = document.getElementById('room-scene');
+  rooms.a1 = document.getElementById('room-a1');
   rooms.lore = document.getElementById('room-lore');
   var mixOff = null;
   var back = document.getElementById('back');
@@ -1195,14 +1207,15 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     if (name === 'world') { where.textContent = 'SEC-01 / The World'; startWorld(); }
     if (name === 'title') where.textContent = 'Session .00 / The Signal';
     if (name === 'next') where.textContent = 'Session .00 / the next file';
+    if (name === 'a1') where.textContent = 'Session .00 / artifact file A-1';
     if (name === 'lore') { where.textContent = 'Session .00 / the lore'; mountLore(); }
     var z = document.getElementById('zeroNext'), zs = document.getElementById('zeroSay');
     z.hidden = !ZNEXT[name];
-    if (ZNEXT[name]) { var lab = ZNEXT[name] === 'title' ? 'back to the start' : (ZNEXT[name] === 'lore' ? 'the lore' : 'the next file'); zs.textContent = lab; z.setAttribute('aria-label', lab); }
+    if (ZNEXT[name]) { var lab = ZNEXT[name] === 'title' ? 'back to the start' : (ZNEXT[name] === 'lore' ? 'the lore' : (ZNEXT[name] === 'world' ? 'the page' : 'the next file')); zs.textContent = lab; z.setAttribute('aria-label', lab); }
     window.scrollTo(0, 0);
   }
 
-  var ZNEXT = {world: 'next', file: 'next', next: 'lore', lore: 'title'};
+  var ZNEXT = {a1: 'world', world: 'next', file: 'next', next: 'lore', lore: 'title'};
   var loreUp = false;
   function mountLore(){
     if (loreUp) return; loreUp = true;
@@ -1237,7 +1250,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     armed = null; clearTimeout(timer); disarm();
     body.setAttribute('data-mode', mode);
     /* the question page is parked for another thing: the doors open straight onto the page */
-    if (mode === 'both') openFile(); else show('world');
+    show('a1');
   }
   function press(el){
     var which = el.getAttribute('data-door');
@@ -1267,6 +1280,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   document.getElementById('zeroNext').addEventListener('click', function(){
     var room = body.getAttribute('data-room'), to = ZNEXT[room];
     if (!to) return;
+    if (room === 'a1') { if ((body.getAttribute('data-mode') || 'number') === 'both') openFile(); else show('world'); return; }
     if (room === 'world') { var w = document.getElementById('world'); if (w) { w.classList.add('glitch'); setTimeout(function(){ w.classList.remove('glitch'); }, 460); } }
     setTimeout(function(){ show(to); if (to === 'title') entry[0].focus(); }, room === 'world' ? 300 : 0);
   });
