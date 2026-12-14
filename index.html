@@ -1184,7 +1184,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
 
   function show(name, part){
     if (name === 'sec3') { name = 'next'; part = 'sec3'; }
-    if (name === 'next') { part = part || 'a1'; rooms.next.setAttribute('data-part', part); document.getElementById('hintNext').textContent = part === 'sec3' ? 'The next file. Section three.' : 'The next file. It opens on a recording.'; }
+    if (name === 'next') { part = part || 'a1'; rooms.next.setAttribute('data-part', part); document.getElementById('hintNext').textContent = part === 'sec3' ? 'The next file. Section three, then the field reports.' : 'The file opens on a recording.'; }
     var stop = name === 'next' ? part : name;
     for (var k in rooms) rooms[k].hidden = (k !== name);
     back.hidden = (name === 'title');
@@ -1198,7 +1198,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     if (name === 'dress') where.textContent = 'Dressing room';
     if (name === 'world') { where.textContent = 'SEC-01 / The World'; startWorld(); }
     if (name === 'title') where.textContent = 'Session .00 / The Signal';
-    if (name === 'next') where.textContent = part === 'sec3' ? 'SEC-03 / The Layer' : 'Session .00 / the next file';
+    if (name === 'next') where.textContent = part === 'sec3' ? 'SEC-03 / The Layer' : 'Session .00 / the recording';
     if (name === 'lore') { where.textContent = 'Session .00 / the lore'; mountLore(); }
     var z = document.getElementById('zeroNext'), zs = document.getElementById('zeroSay');
     body.setAttribute('data-stop', stop);
@@ -1207,16 +1207,16 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     window.scrollTo(0, 0);
   }
 
-  /* the order of the pages: either door opens section three, then the lore, then the page that types, then the recording */
-  var ZNEXT = {sec3: 'lore', lore: 'world', world: 'next', file: 'next', a1: 'title'};
-  var ZLAB = {lore: 'the lore', world: 'the world', next: 'the next file', title: 'back to the start'};
-  /* the next file is one sheet shown a part at a time: section three on its own, the recording with the field reports after it */
+  /* the order of the pages: either door opens the recording, then the lore, then the page that types, then section three and the field reports */
+  var ZNEXT = {a1: 'lore', lore: 'world', world: 'sec3', file: 'sec3', sec3: 'title'};
+  var ZLAB = {lore: 'the lore', world: 'the world', sec3: 'the next file', title: 'back to the start'};
+  /* the next file is one sheet shown a part at a time: the recording on its own, then section three with the field reports after it */
   (function(){
     var kids = document.querySelectorAll('#sheet2 .memo > *'), part = '';
     for (var i = 0; i < kids.length; i++) {
       var el = kids[i];
       if (el.classList.contains('stamp')) continue;
-      if (el.classList.contains('sech')) part = 'sec3'; else if (el.classList.contains('file') || el.classList.contains('stand')) part = 'a1';
+      if (el.classList.contains('sech')) part = 'sec3'; else if (!part && el.classList.contains('file')) part = 'a1';
       if (part) el.setAttribute('data-part', part);
     }
   })();
@@ -1254,7 +1254,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     armed = null; clearTimeout(timer); disarm();
     body.setAttribute('data-mode', mode);
     /* the question page is parked for another thing: the doors open straight onto the page */
-    show('sec3');
+    show('next');
   }
   function press(el){
     var which = el.getAttribute('data-door');
@@ -1489,7 +1489,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     setTimeout(function(){ world.classList.remove('glitch'); openFile(); }, 420);
   });
   toWorld.addEventListener('click', function(){ show('world'); where.textContent = 'SEC-01 / The World'; });
-  document.getElementById('toFile').addEventListener('click', function(){ show('next'); where.textContent = 'Session .00 / the next file'; });
+  document.getElementById('toFile').addEventListener('click', function(){ show('sec3'); });
 
   /* ---------- dressing room ---------- */
   /* ===== PALETTES (safe to edit): one line per palette. bg = page, ink = narrator, accent = headings and marks, h1 h2 h3 = the three margin voices ===== */
