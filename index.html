@@ -1182,7 +1182,10 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     both:   {where: 'Session .00 / both', hint: 'You found both doors. The dossier, with every verse out.'}
   };
 
+  /* for now: the title stays up and every door opens the lore. Set LORE_ONLY to false to bring the other rooms back. */
+  var LORE_ONLY = true;
   function show(name, part){
+    if (LORE_ONLY && name !== 'title') { name = 'lore'; part = undefined; }
     if (name === 'sec3') { name = 'next'; part = 'sec3'; }
     if (name === 'next') { part = part || 'a1'; rooms.next.setAttribute('data-part', part); document.getElementById('hintNext').textContent = part === 'sec3' ? 'The next file. Section three, then the field reports.' : 'The file opens on a recording.'; }
     var stop = name === 'next' ? part : name;
@@ -1194,6 +1197,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     body.setAttribute('data-room', name);
     document.getElementById('mixBtn').hidden = !(name === 'world' || name === 'file' || name === 'next');
     if (mixOff) mixOff();
+    if (LORE_ONLY) { document.getElementById('dressBtn').hidden = true; document.getElementById('sceneBtn').hidden = true; }
     if (name === 'scene') { document.getElementById('toWorld').hidden = false; where.textContent = 'Scene desk'; }
     if (name === 'dress') where.textContent = 'Dressing room';
     if (name === 'world') { where.textContent = 'SEC-01 / The World'; startWorld(); }
@@ -1202,6 +1206,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
     if (name === 'lore') { where.textContent = 'Session .00 / the lore'; mountLore(); }
     var z = document.getElementById('zeroNext'), zs = document.getElementById('zeroSay');
     body.setAttribute('data-stop', stop);
+    if (LORE_ONLY) ZNEXT.lore = 'title';
     z.hidden = !ZNEXT[stop];
     if (ZNEXT[stop]) { var lab = ZLAB[ZNEXT[stop]]; zs.textContent = lab; z.setAttribute('aria-label', lab); }
     window.scrollTo(0, 0);
@@ -1280,6 +1285,7 @@ body[data-mix="1"] .sheet [data-wk].cutline::before{content:"(cut \00b7  tap to 
   rooms.ask.addEventListener('click', function(){ if ((body.getAttribute('data-mode') || 'number') === 'both') openFile(); else show('world'); });
 
   back.addEventListener('click', function(){ show('title'); entry[0].focus(); });
+  if (LORE_ONLY) { document.getElementById('dressBtn').hidden = true; document.getElementById('sceneBtn').hidden = true; }
   document.getElementById('toLore').addEventListener('click', function(){ show('lore'); });
   document.getElementById('zeroNext').addEventListener('click', function(){
     var room = body.getAttribute('data-room'), to = ZNEXT[body.getAttribute('data-stop')];
